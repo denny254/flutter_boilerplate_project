@@ -112,7 +112,7 @@ class RetryOptions {
   /// a bad status code.
   static FutureOr<bool> defaultRetryEvaluator(DioError error) {
     final cancelError = error.type != DioErrorType.cancel;
-    final responseError = error.type != DioErrorType.response;
+    final responseError = error.type != DioErrorType.badResponse;
     final shouldRetry = cancelError && responseError;
     return shouldRetry;
   }
